@@ -1,0 +1,15 @@
+✓ Node.js ≥ 22 — v22.24.0
+✓ @anomaorg/anoma-app-sdk — v2.0.1 (exports: "." + "./primitives")
+ Automatic extension resolution of the "main" field is deprecated for ES modules.
+✓ initSdk() + hashBytes() — WASM OK ([object Object]…)
+✓ Pay Address (offline) — 184자 · isValidPayAddress=true · decodePayAddress=authorityPublicKey/discoveryPublicKey/encryptionPublicKey/nullifierKeyCommitment
+✗ 공식 문서 호스트 — backend.anoma.money=NXDOMAIN, indexer.anoma.money=NXDOMAIN, envio.anoma.money=NXDOMAIN → 문서가 낡음. 아래 라이브 호스트를 쓴다
+✗ GET /configuration/all — 451 region blocked — 이 네트워크에서는 차단(한국은 200). 실측 스냅샷을 쓴다
+✓ GET /tags (새 discovery key) — 401 {"errors":{"detail":"invalid or missing discovery key"}}
+✓ POST /add_key — 200 {"status":"ok"}
+✓ GET /tags (after add_key) — 200 {"resources":[]}
+────────────────────────────────────────────────────────────────
+⚠ 테스트넷 없음(5체인 모두 testnet:false) · 모든 전송은 실자금 · BSC 수수료 ~$0.013
+⚠ 자기 주소로 전송 불가 · 수수료는 보내는 토큰에서 추가 차감 · BSC USDC 18 decimals
+⚠ send는 dry-run 기본, --live 명시 플래그일 때만 제출
+완료: 7/9 통과 · 2473 ms

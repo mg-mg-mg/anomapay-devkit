@@ -1,0 +1,8 @@
+ Automatic extension resolution of the "main" field is deprecated for ES modules.
+usdc: {"address":"0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d","decimals":18,"chainId":56}
+TransferBuilder.init(verifyingKey): OK
+transfer build([]) ERROR -> Error | No resources provided!
+createMintResources: OK [ 'actionTree', 'createdResource', 'consumedResource' ]
+buildMintParameters: OK, resources = 2
+mint body bytes: 1904
+first resource keys: ["consumed"]

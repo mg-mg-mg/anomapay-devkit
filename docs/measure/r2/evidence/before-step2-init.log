@@ -1,0 +1,8 @@
+initSdk: ERROR -> fetch failed
+initSdk stack[0..2]: TypeError: fetch failed |     at node:internal/deps/undici/undici:15503:13 |     at async __wbg_init (file://<sandbox>/before/node_modules/@anomaorg/arm-bindings/bundled/dist/index.js:2500:48)
+keyring: payAddress length = 184 | isValidPayAddress = true
+decodePayAddress keys = authorityPublicKey,discoveryPublicKey,encryptionPublicKey,nullifierKeyCommitment
+elapsed_ms = 74
+(node:11) [DEP0151] DeprecationWarning: Package <sandbox>/before/node_modules/@anomaorg/arm-bindings/ has a "main" field set to "./index", excluding the full filename and extension to the resolved file at "index.js", imported from <sandbox>/before/node_modules/@anomaorg/anoma-app-sdk/dist/index.js.
+ Automatic extension resolution of the "main" field is deprecated for ES modules.
+(Use `node --trace-deprecation ...` to show where the warning was created)

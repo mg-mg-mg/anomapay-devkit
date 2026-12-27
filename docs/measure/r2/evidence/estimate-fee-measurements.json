@@ -1,0 +1,59 @@
+{
+  "measuredAtKst": "2026-12-27T12:44:00+09:00 ~ 12:56 KST",
+  "endpoint": "POST https://pay.v2.prod.heliax.app/transactions/bsc/estimate-fee",
+  "auth": "None — reachable without an API key or auth header (matches the PR #90 README). CORS: Origin echoed (access-control-allow-origin: <origin>, allow-methods POST/GET/OPTIONS)",
+  "attempts": [
+    {
+      "from": "US-region sandbox (AWS Oregon)",
+      "request": "GET /configuration/all (curl)",
+      "status": 451,
+      "ms": 263,
+      "body": "{\"message\":\"service not available in your region\"}"
+    },
+    {
+      "from": "US-region sandbox",
+      "request": "POST /transactions/bsc/estimate-fee {}",
+      "status": 451,
+      "ms": 349,
+      "body": "{\"message\":\"service not available in your region\"}"
+    },
+    {
+      "from": "KR-egress browser",
+      "request": "GET /transactions/bsc/estimate-fee",
+      "status": 404,
+      "body": "{\"message\":\"error processing request\"}",
+      "note": "GET is not supported (the route is POST)"
+    },
+    {
+      "from": "KR-egress browser via Hoppscotch web client (fetch from browser)",
+      "requestFile": "estimate-fee-mint-body.json (built offline with SDK 2.0.1 buildMintParameters: 1 consumed + 1 created, permit2Data.signature=0x00..00 placeholder, mint 1 USDC on BSC)",
+      "requestBytes": 1904,
+      "status": 422,
+      "ms": 1020,
+      "body": "{\"message\":\"error processing request\"}"
+    },
+    {
+      "from": "KR-egress browser via Hoppscotch",
+      "requestFile": "estimate-fee-transfer-body.json (built offline with SDK 2.0.1 ParametersDraftResolver + PayloadBuilder: 5 USDC consumed (synthetic resource) + 1 USDC created + 4 USDC change, 2857 bytes)",
+      "requestBytes": 2857,
+      "status": 400,
+      "ms": 8414,
+      "body": "{\"error\":\"Fee estimation failed\",\"status\":400}"
+    },
+    {
+      "from": "KR-egress browser via Hoppscotch",
+      "requestFile": "estimate-fee-transfer-fee0-body.json (transfer above plus a fee receiver matching PR #90 transfer.ts build(0n): chain.feePublicKeys, quantity 0; 3766 bytes)",
+      "requestBytes": 3766,
+      "status": 400,
+      "ms": 8211,
+      "body": "{\"error\":\"Fee estimation failed\",\"status\":400}"
+    }
+  ],
+  "conclusion": "Reachability, keyless access, CORS and the request schema (2.0.1 snake_case Parameters conversion) were confirmed. A 200 (baseFee/percentageFee) quote response was not obtained. Reasons: (1) the sandbox has US egress and receives 451; (2) sending transfer Parameters from a KR-egress browser returns HTTP 400 `Fee estimation failed` after 8.2-8.4 s (server internals are not observable) — a valid quote was not obtained with synthetic (offline-built) shielded resources, and the cause of the failure is unconfirmed; (3) all five chains in configuration/all have testnet:false.",
+  "reproduce": [
+    "cd docs/measure/r2/scripts && node build-transfer-fee0-params.mjs  → writes ../evidence/estimate-fee-transfer-fee0-body.json (3766 B)",
+    "curl -sS -X POST https://pay.v2.prod.heliax.app/transactions/bsc/estimate-fee -H 'content-type: application/json' --data-binary @../evidence/estimate-fee-transfer-fee0-body.json   # US-region sandbox: 451",
+    "From a KR-egress browser, import the cURL command (estimate-fee-transfer-fee0.curl.txt) into Hoppscotch (https://hoppscotch.io) and send → 400 {\"error\":\"Fee estimation failed\",\"status\":400}, 8211 ms"
+  ],
+  "correction": "An earlier draft concluded that a valid quote is impossible without real funds. The 422/400 responses alone do not establish that, so the conclusion was corrected to 'no valid quote obtained with synthetic resources; cause unconfirmed'. The measured values (status, time, bytes) are unchanged."
+}

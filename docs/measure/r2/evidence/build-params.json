@@ -1,0 +1,15 @@
+{
+ "attempts": [
+  {
+   "name": "transfer-with-zero-resources",
+   "ok": false,
+   "error": "Error: No resources provided!"
+  },
+  {
+   "name": "mint-parameters",
+   "ok": true,
+   "resources": 2,
+   "bodyBytes": 1904
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "startedAt": "2026-12-27T03:40:07.932Z",
+ "egress": {
+  "city": "Boardman",
+  "region": "Oregon",
+  "country": "US",
+  "org": "AS16509 Amazon.com, Inc."
+ },
+ "indexer": {
+  "tagsNoHeader": {
+   "name": "GET /tags (no header)",
+   "url": "https://galileo.v2.prod.heliax.app/tags",
+   "method": "GET",
+   "status": 401,
+   "ms": 436,
+   "contentType": "application/json; charset=utf-8",
+   "bodyPreview": "{\"errors\":{\"detail\":\"invalid or missing discovery key\"}}",
+   "bodyBytes": 56
+  },
+  "tagsUnknownKey": {
+   "name": "GET /tags (fresh key, not registered)",
+   "url": "https://galileo.v2.prod.heliax.app/tags",
+   "method": "GET",
+   "status": 401,
+   "ms": 361,
+   "contentType": "application/json; charset=utf-8",
+   "bodyPreview": "{\"errors\":{\"detail\":\"invalid or missing discovery key\"}}",
+   "bodyBytes": 56
+  },
+  "addKey": {
+   "name": "POST /add_key",
+   "url": "https://galileo.v2.prod.heliax.app/add_key",
+   "method": "POST",
+   "status": 200,
+   "ms": 193,
+   "contentType": "application/json; charset=utf-8",
+   "bodyPreview": "{\"status\":\"ok\"}",
+   "bodyBytes": 15
+  },
+  "tagsAfterAddKey": {
+   "name": "GET /tags (after add_key)",
+   "url": "https://galileo.v2.prod.heliax.app/tags",
+   "method": "GET",
+   "status": 200,
+   "ms": 178,
+   "contentType": "application/json; charset=utf-8",
+   "bodyPreview": "{\"resources\":[]}",
+   "bodyBytes": 16
+  },
+  "addKeyAgain": {
+   "name": "POST /add_key (repeat)",
+   "url": "https://galileo.v2.prod.heliax.app/add_key",
+   "method": "POST",
+   "status": 429,
+   "ms": 321,
+   "contentType": "application/json; charset=utf-8",
+   "bodyPreview": "{\"errors\":{\"detail\":\"rate limited\",\"retry_after_ms\":475}}",
+   "bodyBytes": 57
+  },
+  "health": {
+   "name": "GET /health",
+   "url": "https://galileo.v2.prod.heliax.app/health",
+   "method": "GET",
+   "status": 200,
+   "ms": 214,
+   "contentType": "application/json; charset=utf-8",
+   "bodyPreview": "{\"status\":\"ok\",\"version\":\"2.1.0\",\"service\":\"galileo\",\"commit\":\"1ab5559\",\"indexed_chains\":[{\"chain_id\":1,\"last_block\":26708003},{\"chain_id\":8453,\"last_block\":72557572},{\"chain_id\":42161,\"last_block\":526021270},{\"chain_id\":143,\"last_block\":129253463},{\"chain_id\":56,\"last_block\":141648824}],\"git_commit\":\"1ab555923d40eefce27746742ecd6bbdca1ac5b8\",\"indexing_progress\":[{\"chain_id\":143,\"block_height\":134",
+   "bodyBytes": 767
+  },
+  "nullifyingTransactions": {
+   "name": "POST /nullifying-transactions",
+   "url": "https://galileo.v2.prod.heliax.app/nullifying-transactions",
+   "method": "POST",
+   "status": 200,
+   "ms": 170,
+   "contentType": "application/json; charset=utf-8",
+   "bodyPreview": "[]",
+   "bodyBytes": 2
+  }
+ },
+ "backend": {
+  "configuration": {
+   "name": "GET /configuration/all",
+   "url": "https://pay.v2.prod.heliax.app/configuration/all",
+   "method": "GET",
+   "status": 451,
+   "ms": 263,
+   "contentType": "application/json",
+   "bodyPreview": "{\"message\":\"service not available in your region\"}",
+   "bodyBytes": 50
+  }
+ },
+ "testKey": {
+  "payAddressLength": 184,
+  "discoveryPublicKeyPrefix": "0x02574253ba3f",
+  "discoveryPrivateKeyLength": 66
+ },
+ "finishedAt": "2026-12-27T03:40:10.288Z"
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AnomaPay DevKit · BSC field guide</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script id="capture" type="application/json"><!--CAPTURE--></script>
+    <script defer src="./demo.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36" fill="currentColor">
+          <path d="M0 35 17 5h7L7 35zm11 0 15-26 4 7-11 19zm12 0 9-15 8 15z" /></svg
+        >AnomaPay DevKit</strong
+      >
+      <nav><a href="#privacy">Privacy</a><a href="#guide">Field guide</a><a href="./llms.txt">llms.txt ↗</a></nav>
+    </header>
+    <main>
+      <section class="hero" aria-label="Recorded CLI demo">
+        <div>
+          <div class="label">BNB Smart Chain &nbsp; / &nbsp; SDK 2.0.1</div>
+          <h1>Build your first AnomaPay payment on BSC, <em>without risking real funds.</em></h1>
+          <p>Check your SDK setup and build a synthetic USDC transfer. The CLI stops before submission.</p>
+          <div class="controls"><button id="play">▶ Play demo</button><span id="clock">00:00 / 00:30</span></div>
+        </div>
+        <div class="console">
+          <div class="bar"><span aria-hidden="true">● ● ●</span> anomapay-doctor <small>RECORDING</small></div>
+          <div class="steps"><button>01 Before</button><button>02 Doctor</button><button>03 Dry-run</button></div>
+          <div class="screen">
+            <code id="command"></code>
+            <div id="output"></div>
+            <label hidden id="option"><input id="fee" type="checkbox" checked /> Include zero-value fee receiver</label>
+          </div>
+          <div id="summary" aria-live="polite"></div>
+          <progress aria-label="Playback" max="30" value="0"></progress>
+        </div>
+      </section>
+      <section id="privacy">
+        <div class="label">01 / Privacy</div>
+        <h2>What leaves your device</h2>
+        <p>
+          This page only replays a capture. Running <code>doctor</code> locally sends a disposable discovery secret to
+          the live indexer by default. Use <code>--offline</code> to keep all checks local.
+        </p>
+        <details>
+          <summary>Network requests and key handling by mode</summary>
+          <div id="notices"></div>
+        </details>
+      </section>
+      <section>
+        <div class="label">02 / Evidence</div>
+        <h2>What we verified</h2>
+        <table>
+          <caption>
+            R2 measurements · 27 December 2026
+          </caption>
+          <tbody>
+            <tr>
+              <th>Setup</th>
+              <td id="timing"></td>
+            </tr>
+            <tr>
+              <th>Indexer</th>
+              <td id="indexer"></td>
+            </tr>
+            <tr>
+              <th>BSC payloads</th>
+              <td id="sizes"></td>
+            </tr>
+            <tr>
+              <th>Fee estimates</th>
+              <td id="estimates"></td>
+            </tr>
+            <tr>
+              <th>Unverified</th>
+              <td>
+                No successful quote or payment. The error cause, external adoption and total onboarding time remain
+                unknown.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="guide">
+        <div class="label">03 / Field guide</div>
+        <h2>Run locally</h2>
+        <p>From the project directory with Bun and Node.js 22 or later, start offline.</p>
+        <pre>
+bun install --ignore-scripts
+bun run doctor --offline
+bun run dry-run transfer 1 --offline
+bun run explain 451</pre>
+        <p>
+          The April 2 documentation referenced 37 names. SDK 2.0.1 lacks 18 of them and all five documented subpaths.
+          Doctor checks the installed package and validates a 184-character Pay Address by decoding and re-encoding four
+          fields.
+        </p>
+        <p>
+          On BSC (56), mint uses a placeholder Permit2 signature. Transfer consumes a synthetic 5 USDC resource and
+          creates 1 USDC for the recipient, a zero-value fee placeholder and 4 USDC in change. A configured percentage
+          fee of zero does not guarantee a free transfer.
+        </p>
+        <div id="topics"></div>
+        <p class="links">
+          <a href="https://github.com/anoma/anoma-app-sdk">Anoma SDK</a>
+          <a href="https://github.com/anoma/anoma-app-sdk/issues/88">Issue #88</a>
+          <a href="https://github.com/anoma/anoma-app-sdk/issues/89">Issue #89</a>
+          <a href="https://github.com/anoma/anoma-app-sdk/pull/90">PR #90</a>
+          <a href="./llms.txt">llms.txt</a>
+        </p>
+      </section>
+    </main>
+    <footer>
+      mg_nomad / Independent · MIT
+      <span
+        ><a href="https://github.com/mg-mg-mg/anomapay-devkit">GitHub repository</a> ·
+        <a href="https://mg-mg-mg.github.io/anomapay-devkit/">Live demo</a></span
+      >
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+ Automatic extension resolution of the "main" field is deprecated for ES modules.
+encoded keys: isEphemeral,quantity,logicRef,labelRef,valueRef,nonce,randSeed,nkCommitment
+resolved intents: 3
+parameters resources: 3
+body bytes: 2857
+resource kinds: consumed:5000000000000000000 created:1000000000000000000 created:4000000000000000000

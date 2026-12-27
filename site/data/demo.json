@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "before": [
+    "SyntaxError: The requested module '@anomaorg/anoma-app-sdk' does not provide an export named 'EnvioClient'",
+    "initSdk: ERROR -> fetch failed",
+    "backend.anoma.money | Status = 3 | Answer = [] | ms = 127"
+  ],
+  "r2": {
+    "date": "2026-12-27",
+    "usPassed": 7,
+    "usTotal": 9,
+    "diagnosticMs": 2473,
+    "krConfigStatus": 200,
+    "indexerStatuses": [
+      401,
+      200,
+      200
+    ],
+    "estimateStatuses": [
+      422,
+      400,
+      400
+    ]
+  },
+  "capturedAt": "2026-12-27T04:48:11.944Z",
+  "diagnosticMs": 2961,
+  "doctorLive": {
+    "schemaVersion": 1,
+    "version": "0.1.0",
+    "command": "doctor",
+    "mode": "live",
+    "node": "v22.24.0",
+    "sdk": "2.0.1",
+    "source": "snapshot",
+    "snapshotDate": "2026-12-27",
+    "checks": [
+      {
+        "id": "node",
+        "title": "Node.js",
+        "status": "pass",
+        "detail": "v22.24.0"
+      },
+      {
+        "id": "sdk",
+        "title": "Installed SDK",
+        "status": "pass",
+        "detail": "2.0.1"
+      },
+      {
+        "id": "drift",
+        "title": "Documentation",
+        "status": "warn",
+        "detail": "18/37 missing (48.6%) · 5/5 missing paths"
+      },
+      {
+        "id": "wasm",
+        "title": "WASM",
+        "status": "pass",
+        "detail": "initSdk + hashBytes OK"
+      },
+      {
+        "id": "address",
+        "title": "Pay Address",
+        "status": "pass",
+        "detail": "184 characters · valid=true · 4 fields round-tripped"
+      },
+      {
+        "id": "dns",
+        "title": "Documentation hosts",
+        "status": "warn",
+        "detail": "backend.anoma.money Status 3 NXDOMAIN, indexer.anoma.money Status 3 NXDOMAIN, envio.anoma.money Status 3 NXDOMAIN",
+        "http": [
+          200,
+          200,
+          200
+        ],
+        "ms": 165
+      },
+      {
+        "id": "config",
+        "title": "BSC configuration",
+        "status": "warn",
+        "detail": "Region blocked · KR snapshot · 5 chains · 0 testnets · percentageFee 0 · BSC 56 · USDC 18 decimals",
+        "http": [
+          451
+        ],
+        "ms": 199
+      },
+      {
+        "id": "health",
+        "title": "GET /health",
+        "status": "pass",
+        "detail": "BSC 56 indexed · v2.1.0",
+        "http": [
+          200
+        ],
+        "ms": 1609
+      },
+      {
+        "id": "tagsBefore",
+        "title": "GET /tags before",
+        "status": "pass",
+        "detail": "Expected for unregistered key",
+        "http": [
+          401
+        ],
+        "ms": 398
+      },
+      {
+        "id": "register",
+        "title": "POST /add_key",
+        "status": "pass",
+        "detail": "Registered",
+        "http": [
+          200
+        ],
+        "ms": 209
+      },
+      {
+        "id": "tagsAfter",
+        "title": "GET /tags after",
+        "status": "pass",
+        "detail": "0 resources",
+        "http": [
+          200
+        ],
+        "ms": 173
+      }
+    ],
+    "warnings": [
+      "No testnet in the r2 configuration. Real transfers use real funds.",
+      "BSC USDC uses 18 decimals. Self-transfers are unsupported.",
+      "Fees come out of the sending token in addition to the amount. No quote obtained.",
+      "SDK 2.0.1 removed API clients. Use HTTP directly and see https://github.com/anoma/anoma-app-sdk/pull/90. Import toHex from @anomaorg/anoma-app-sdk/primitives.",
+      "NXDOMAIN means the name does not exist. Use pay.v2.prod.heliax.app and galileo.v2.prod.heliax.app."
+    ],
+    "securityNotice": [
+      "Doctor sends backend.anoma.money, indexer.anoma.money and envio.anoma.money to Google DNS over HTTPS, calls GET https://pay.v2.prod.heliax.app/configuration/all and calls GET /health and GET /tags on https://galileo.v2.prod.heliax.app.",
+      "Doctor generates a disposable discovery key for diagnostics only. It sends the secret in the x-discovery-key header on both GET /tags requests and sends the public and secret keys to POST https://galileo.v2.prod.heliax.app/add_key after a 401. This key has no funds and is unrelated to your wallet.",
+      "No wallet signature. No transaction submitted. Real funds used: 0."
+    ],
+    "exitCode": 3,
+    "drift": {
+      "docsDate": "2026-04-02",
+      "symbols": 37,
+      "paths": 5,
+      "missing": [
+        "EnvioClient",
+        "FeedbackClient",
+        "IndexerClient",
+        "ResponseError",
+        "SupportedChain",
+        "TRANSFER_LOGIC_VERIFYING_KEY",
+        "TransferBackendClient",
+        "allSupportedChains",
+        "buildAppResources",
+        "buildTransactionLookup",
+        "deserializeUserKeyring",
+        "getFirstErrorMessage",
+        "getPermit2Data",
+        "initWasm",
+        "parseIndexerResourceResponse",
+        "serializeUserKeyring",
+        "signPermit",
+        "toDeadline"
+      ],
+      "typeOnly": [
+        "AppResource",
+        "TokenRegistry",
+        "UserKeyring"
+      ],
+      "missingPaths": [
+        "/api",
+        "/constants",
+        "/domain",
+        "/lib",
+        "/wasm"
+      ]
+    }
+  },
+  "doctorOffline": {
+    "schemaVersion": 1,
+    "version": "0.1.0",
+    "command": "doctor",
+    "mode": "offline",
+    "node": "v22.24.0",
+    "sdk": "2.0.1",
+    "source": "snapshot",
+    "snapshotDate": "2026-12-27",
+    "checks": [
+      {
+        "id": "node",
+        "title": "Node.js",
+        "status": "pass",
+        "detail": "v22.24.0"
+      },
+      {
+        "id": "sdk",
+        "title": "Installed SDK",
+        "status": "pass",
+        "detail": "2.0.1"
+      },
+      {
+        "id": "drift",
+        "title": "Documentation",
+        "status": "warn",
+        "detail": "18/37 missing (48.6%) · 5/5 missing paths"
+      },
+      {
+        "id": "wasm",
+        "title": "WASM",
+        "status": "pass",
+        "detail": "initSdk + hashBytes OK"
+      },
+      {
+        "id": "address",
+        "title": "Pay Address",
+        "status": "pass",
+        "detail": "184 characters · valid=true · 4 fields round-tripped"
+      },
+      {
+        "id": "dns",
+        "title": "Documentation hosts",
+        "status": "skip",
+        "detail": "Offline"
+      },
+      {
+        "id": "config",
+        "title": "BSC configuration",
+        "status": "pass",
+        "detail": "5 chains · 0 testnets · percentageFee 0 · BSC 56 · USDC 18 decimals",
+        "ms": 0
+      },
+      {
+        "id": "health",
+        "title": "GET /health",
+        "status": "skip",
+        "detail": "Offline"
+      },
+      {
+        "id": "tagsBefore",
+        "title": "GET /tags before",
+        "status": "skip",
+        "detail": "Offline"
+      },
+      {
+        "id": "register",
+        "title": "POST /add_key",
+        "status": "skip",
+        "detail": "Offline"
+      },
+      {
+        "id": "tagsAfter",
+        "title": "GET /tags after",
+        "status": "skip",
+        "detail": "Offline"
+      }
+    ],
+    "warnings": [
+      "No testnet in the r2 configuration. Real transfers use real funds.",
+      "BSC USDC uses 18 decimals. Self-transfers are unsupported.",
+      "Fees come out of the sending token in addition to the amount. No quote obtained.",
+      "SDK 2.0.1 removed API clients. Use HTTP directly and see https://github.com/anoma/anoma-app-sdk/pull/90. Import toHex from @anomaorg/anoma-app-sdk/primitives."
+    ],
+    "securityNotice": [
+      "Offline. No network requests. Configuration comes from the bundled snapshot.",
+      "No wallet signature. No transaction submitted. Real funds used: 0."
+    ],
+    "exitCode": 0,
+    "drift": {
+      "docsDate": "2026-04-02",
+      "symbols": 37,
+      "paths": 5,
+      "missing": [
+        "EnvioClient",
+        "FeedbackClient",
+        "IndexerClient",
+        "ResponseError",
+        "SupportedChain",
+        "TRANSFER_LOGIC_VERIFYING_KEY",
+        "TransferBackendClient",
+        "allSupportedChains",
+        "buildAppResources",
+        "buildTransactionLookup",
+        "deserializeUserKeyring",
+        "getFirstErrorMessage",
+        "getPermit2Data",
+        "initWasm",
+        "parseIndexerResourceResponse",
+        "serializeUserKeyring",
+        "signPermit",
+        "toDeadline"
+      ],
+      "typeOnly": [
+        "AppResource",
+        "TokenRegistry",
+        "UserKeyring"
+      ],
+      "missingPaths": [
+        "/api",
+        "/constants",
+        "/domain",
+        "/lib",
+        "/wasm"
+      ]
+    }
+  },
+  "mint": {
+    "schemaVersion": 1,
+    "version": "0.1.0",
+    "command": "dry-run",
+    "mode": "offline",
+    "node": "v22.24.0",
+    "sdk": "2.0.1",
+    "source": "snapshot",
+    "snapshotDate": "2026-12-27",
+    "checks": [
+      {
+        "id": "config",
+        "title": "BSC configuration",
+        "status": "pass",
+        "detail": "5 chains · 0 testnets · percentageFee 0 · BSC 56 · USDC 18 decimals",
+        "ms": 0
+      }
+    ],
+    "warnings": [
+      "No testnet in the r2 configuration. Real transfers use real funds.",
+      "BSC USDC uses 18 decimals. Self-transfers are unsupported.",
+      "Fees come out of the sending token in addition to the amount. No quote obtained."
+    ],
+    "securityNotice": [
+      "Offline. No network requests. Configuration comes from the bundled snapshot.",
+      "No wallet signature. No transaction submitted. Real funds used: 0."
+    ],
+    "exitCode": 0,
+    "result": {
+      "kind": "mint",
+      "chain": "bsc",
+      "token": "USDC",
+      "feeReceiver": false,
+      "bytes": 1904,
+      "consumed": [
+        "1000000000000000000"
+      ],
+      "created": [
+        "1000000000000000000"
+      ]
+    }
+  },
+  "transfer": {
+    "schemaVersion": 1,
+    "version": "0.1.0",
+    "command": "dry-run",
+    "mode": "offline",
+    "node": "v22.24.0",
+    "sdk": "2.0.1",
+    "source": "snapshot",
+    "snapshotDate": "2026-12-27",
+    "checks": [
+      {
+        "id": "config",
+        "title": "BSC configuration",
+        "status": "pass",
+        "detail": "5 chains · 0 testnets · percentageFee 0 · BSC 56 · USDC 18 decimals",
+        "ms": 0
+      }
+    ],
+    "warnings": [
+      "No testnet in the r2 configuration. Real transfers use real funds.",
+      "BSC USDC uses 18 decimals. Self-transfers are unsupported.",
+      "Fees come out of the sending token in addition to the amount. No quote obtained."
+    ],
+    "securityNotice": [
+      "Offline. No network requests. Configuration comes from the bundled snapshot.",
+      "The SDK signs synthetic data locally with a disposable key.",
+      "No wallet signature. No transaction submitted. Real funds used: 0."
+    ],
+    "exitCode": 0,
+    "result": {
+      "kind": "transfer",
+      "chain": "bsc",
+      "token": "USDC",
+      "feeReceiver": false,
+      "bytes": 2857,
+      "consumed": [
+        "5000000000000000000"
+      ],
+      "created": [
+        "1000000000000000000",
+        "4000000000000000000"
+      ]
+    }
+  },
+  "fee0": {
+    "schemaVersion": 1,
+    "version": "0.1.0",
+    "command": "dry-run",
+    "mode": "offline",
+    "node": "v22.24.0",
+    "sdk": "2.0.1",
+    "source": "snapshot",
+    "snapshotDate": "2026-12-27",
+    "checks": [
+      {
+        "id": "config",
+        "title": "BSC configuration",
+        "status": "pass",
+        "detail": "5 chains · 0 testnets · percentageFee 0 · BSC 56 · USDC 18 decimals",
+        "ms": 0
+      }
+    ],
+    "warnings": [
+      "No testnet in the r2 configuration. Real transfers use real funds.",
+      "BSC USDC uses 18 decimals. Self-transfers are unsupported.",
+      "Fees come out of the sending token in addition to the amount. No quote obtained."
+    ],
+    "securityNotice": [
+      "Offline. No network requests. Configuration comes from the bundled snapshot.",
+      "The SDK signs synthetic data locally with a disposable key.",
+      "No wallet signature. No transaction submitted. Real funds used: 0."
+    ],
+    "exitCode": 0,
+    "result": {
+      "kind": "transfer",
+      "chain": "bsc",
+      "token": "USDC",
+      "feeReceiver": true,
+      "bytes": 3766,
+      "consumed": [
+        "5000000000000000000"
+      ],
+      "created": [
+        "1000000000000000000",
+        "0",
+        "4000000000000000000"
+      ]
+    }
+  }
+}

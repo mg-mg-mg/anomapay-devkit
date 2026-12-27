@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AnomaPay DevKit · BSC field guide</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script id="capture" type="application/json">{"demo":{"schemaVersion":1,"before":["SyntaxError: The requested module '@anomaorg/anoma-app-sdk' does not provide an export named 'EnvioClient'","initSdk: ERROR -> fetch failed","backend.anoma.money | Status = 3 | Answer = [] | ms = 127"],"r2":{"date":"2026-12-27","usPassed":7,"usTotal":9,"diagnosticMs":2473,"krConfigStatus":200,"indexerStatuses":[401,200,200],"estimateStatuses":[422,400,400]},"capturedAt":"2026-12-27T04:48:11.944Z","diagnosticMs":2961,"doctorLive":{"schemaVersion":1,"version":"0.1.0","command":"doctor","mode":"live","node":"v22.24.0","sdk":"2.0.1","source":"snapshot","snapshotDate":"2026-12-27","checks":[{"id":"node","title":"Node.js","status":"pass","detail":"v22.24.0"},{"id":"sdk","title":"Installed SDK","status":"pass","detail":"2.0.1"},{"id":"drift","title":"Documentation","status":"warn","detail":"18/37 missing (48.6%) · 5/5 missing paths"},{"id":"wasm","title":"WASM","status":"pass","detail":"initSdk + hashBytes OK"},{"id":"address","title":"Pay Address","status":"pass","detail":"184 characters · valid=true · 4 fields round-tripped"},{"id":"dns","title":"Documentation hosts","status":"warn","detail":"backend.anoma.money Status 3 NXDOMAIN, indexer.anoma.money Status 3 NXDOMAIN, envio.anoma.money Status 3 NXDOMAIN","http":[200,200,200],"ms":165},{"id":"config","title":"BSC configuration","status":"warn","detail":"Region blocked · KR snapshot · 5 chains · 0 testnets · percentageFee 0 · BSC 56 · USDC 18 decimals","http":[451],"ms":199},{"id":"health","title":"GET /health","status":"pass","detail":"BSC 56 indexed · v2.1.0","http":[200],"ms":1609},{"id":"tagsBefore","title":"GET /tags before","status":"pass","detail":"Expected for unregistered key","http":[401],"ms":398},{"id":"register","title":"POST /add_key","status":"pass","detail":"Registered","http":[200],"ms":209},{"id":"tagsAfter","title":"GET /tags after","status":"pass","detail":"0 resources","http":[200],"ms":173}],"warnings":["No testnet in the r2 configuration. Real transfers use real funds.","BSC USDC uses 18 decimals. Self-transfers are unsupported.","Fees come out of the sending token in addition to the amount. No quote obtained.","SDK 2.0.1 removed API clients. Use HTTP directly and see https://github.com/anoma/anoma-app-sdk/pull/90. Import toHex from @anomaorg/anoma-app-sdk/primitives.","NXDOMAIN means the name does not exist. Use pay.v2.prod.heliax.app and galileo.v2.prod.heliax.app."],"securityNotice":["Doctor sends backend.anoma.money, indexer.anoma.money and envio.anoma.money to Google DNS over HTTPS, calls GET https://pay.v2.prod.heliax.app/configuration/all and calls GET /health and GET /tags on https://galileo.v2.prod.heliax.app.","Doctor generates a disposable discovery key for diagnostics only. It sends the secret in the x-discovery-key header on both GET /tags requests and sends the public and secret keys to POST https://galileo.v2.prod.heliax.app/add_key after a 401. This key has no funds and is unrelated to your wallet.","No wallet signature. No transaction submitted. Real funds used: 0."],"exitCode":3,"drift":{"docsDate":"2026-04-02","symbols":37,"paths":5,"missing":["EnvioClient","FeedbackClient","IndexerClient","ResponseError","SupportedChain","TRANSFER_LOGIC_VERIFYING_KEY","TransferBackendClient","allSupportedChains","buildAppResources","buildTransactionLookup","deserializeUserKeyring","getFirstErrorMessage","getPermit2Data","initWasm","parseIndexerResourceResponse","serializeUserKeyring","signPermit","toDeadline"],"typeOnly":["AppResource","TokenRegistry","UserKeyring"],"missingPaths":["/api","/constants","/domain","/lib","/wasm"]}},"doctorOffline":{"schemaVersion":1,"version":"0.1.0","command":"doctor","mode":"offline","node":"v22.24.0","sdk":"2.0.1","source":"snapshot","snapshotDate":"2026-12-27","checks":[{"id":"node","title":"Node.js","status":"pass","detail":"v22.24.0"},{"id":"sdk","title":"Installed SDK","status":"pass","detail":"2.0.1"},{"id":"drift","title":"Documentation","status":"warn","detail":"18/37 missing (48.6%) · 5/5 missing paths"},{"id":"wasm","title":"WASM","status":"pass","detail":"initSdk + hashBytes OK"},{"id":"address","title":"Pay Address","status":"pass","detail":"184 characters · valid=true · 4 fields round-tripped"},{"id":"dns","title":"Documentation hosts","status":"skip","detail":"Offline"},{"id":"config","title":"BSC configuration","status":"pass","detail":"5 chains · 0 testnets · percentageFee 0 · BSC 56 · USDC 18 decimals","ms":0},{"id":"health","title":"GET /health","status":"skip","detail":"Offline"},{"id":"tagsBefore","title":"GET /tags before","status":"skip","detail":"Offline"},{"id":"register","title":"POST /add_key","status":"skip","detail":"Offline"},{"id":"tagsAfter","title":"GET /tags after","status":"skip","detail":"Offline"}],"warnings":["No testnet in the r2 configuration. Real transfers use real funds.","BSC USDC uses 18 decimals. Self-transfers are unsupported.","Fees come out of the sending token in addition to the amount. No quote obtained.","SDK 2.0.1 removed API clients. Use HTTP directly and see https://github.com/anoma/anoma-app-sdk/pull/90. Import toHex from @anomaorg/anoma-app-sdk/primitives."],"securityNotice":["Offline. No network requests. Configuration comes from the bundled snapshot.","No wallet signature. No transaction submitted. Real funds used: 0."],"exitCode":0,"drift":{"docsDate":"2026-04-02","symbols":37,"paths":5,"missing":["EnvioClient","FeedbackClient","IndexerClient","ResponseError","SupportedChain","TRANSFER_LOGIC_VERIFYING_KEY","TransferBackendClient","allSupportedChains","buildAppResources","buildTransactionLookup","deserializeUserKeyring","getFirstErrorMessage","getPermit2Data","initWasm","parseIndexerResourceResponse","serializeUserKeyring","signPermit","toDeadline"],"typeOnly":["AppResource","TokenRegistry","UserKeyring"],"missingPaths":["/api","/constants","/domain","/lib","/wasm"]}},"mint":{"schemaVersion":1,"version":"0.1.0","command":"dry-run","mode":"offline","node":"v22.24.0","sdk":"2.0.1","source":"snapshot","snapshotDate":"2026-12-27","checks":[{"id":"config","title":"BSC configuration","status":"pass","detail":"5 chains · 0 testnets · percentageFee 0 · BSC 56 · USDC 18 decimals","ms":0}],"warnings":["No testnet in the r2 configuration. Real transfers use real funds.","BSC USDC uses 18 decimals. Self-transfers are unsupported.","Fees come out of the sending token in addition to the amount. No quote obtained."],"securityNotice":["Offline. No network requests. Configuration comes from the bundled snapshot.","No wallet signature. No transaction submitted. Real funds used: 0."],"exitCode":0,"result":{"kind":"mint","chain":"bsc","token":"USDC","feeReceiver":false,"bytes":1904,"consumed":["1000000000000000000"],"created":["1000000000000000000"]}},"transfer":{"schemaVersion":1,"version":"0.1.0","command":"dry-run","mode":"offline","node":"v22.24.0","sdk":"2.0.1","source":"snapshot","snapshotDate":"2026-12-27","checks":[{"id":"config","title":"BSC configuration","status":"pass","detail":"5 chains · 0 testnets · percentageFee 0 · BSC 56 · USDC 18 decimals","ms":0}],"warnings":["No testnet in the r2 configuration. Real transfers use real funds.","BSC USDC uses 18 decimals. Self-transfers are unsupported.","Fees come out of the sending token in addition to the amount. No quote obtained."],"securityNotice":["Offline. No network requests. Configuration comes from the bundled snapshot.","The SDK signs synthetic data locally with a disposable key.","No wallet signature. No transaction submitted. Real funds used: 0."],"exitCode":0,"result":{"kind":"transfer","chain":"bsc","token":"USDC","feeReceiver":false,"bytes":2857,"consumed":["5000000000000000000"],"created":["1000000000000000000","4000000000000000000"]}},"fee0":{"schemaVersion":1,"version":"0.1.0","command":"dry-run","mode":"offline","node":"v22.24.0","sdk":"2.0.1","source":"snapshot","snapshotDate":"2026-12-27","checks":[{"id":"config","title":"BSC configuration","status":"pass","detail":"5 chains · 0 testnets · percentageFee 0 · BSC 56 · USDC 18 decimals","ms":0}],"warnings":["No testnet in the r2 configuration. Real transfers use real funds.","BSC USDC uses 18 decimals. Self-transfers are unsupported.","Fees come out of the sending token in addition to the amount. No quote obtained."],"securityNotice":["Offline. No network requests. Configuration comes from the bundled snapshot.","The SDK signs synthetic data locally with a disposable key.","No wallet signature. No transaction submitted. Real funds used: 0."],"exitCode":0,"result":{"kind":"transfer","chain":"bsc","token":"USDC","feeReceiver":true,"bytes":3766,"consumed":["5000000000000000000"],"created":["1000000000000000000","0","4000000000000000000"]}}},"notices":{"online":"Doctor sends backend.anoma.money, indexer.anoma.money and envio.anoma.money to Google DNS over HTTPS, calls GET https://pay.v2.prod.heliax.app/configuration/all and calls GET /health and GET /tags on https://galileo.v2.prod.heliax.app.","key":"Doctor generates a disposable discovery key for diagnostics only. It sends the secret in the x-discovery-key header on both GET /tags requests and sends the public and secret keys to POST https://galileo.v2.prod.heliax.app/add_key after a 401. This key has no funds and is unrelated to your wallet.","noKey":"--no-register sends no keys. It checks /tags once without a header and skips /add_key.","dry":"Dry-run only requests GET https://pay.v2.prod.heliax.app/configuration/all. The payload stays local.","offline":"Offline. No network requests. Configuration comes from the bundled snapshot.","sign":"The SDK signs synthetic data locally with a disposable key.","file":"Keep this file private. It contains synthetic nullifier key material and may identify the recipient.","end":"No wallet signature. No transaction submitted. Real funds used: 0.","local":"Local explanation. No network requests."},"explanations":{"400":"Synthetic transfer reached estimate-fee but fee estimation failed. Cause unconfirmed.","401":"An absent or unregistered discovery key gets 401. Doctor registers a disposable diagnostic key only after 401.","422":"Synthetic mint with placeholder Permit2 reached estimate-fee. No quote obtained. Cause unconfirmed.","429":"Immediate duplicate registration returned 429 in r2. Wait retry_after_ms and retry once.","451":"Region blocked. Doctor uses the KR snapshot. A separate KR browser returned configuration 200.","drift":"SDK 2.0.1 removed API clients. Use HTTP directly and see https://github.com/anoma/anoma-app-sdk/pull/90. Import toHex from @anomaorg/anoma-app-sdk/primitives.","wasm":"Node fetch cannot load file:// WASM. Load the local arm-bindings binary as application/wasm.","NXDOMAIN":"NXDOMAIN means the name does not exist. Use pay.v2.prod.heliax.app and galileo.v2.prod.heliax.app.","bsc":"No testnet in the r2 configuration. Real transfers use real funds. BSC USDC uses 18 decimals. Self-transfers are unsupported. Fees come out of the sending token in addition to the amount. No quote obtained."}}</script>
+    <script defer src="./demo.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36" fill="currentColor">
+          <path d="M0 35 17 5h7L7 35zm11 0 15-26 4 7-11 19zm12 0 9-15 8 15z" /></svg
+        >AnomaPay DevKit</strong
+      >
+      <nav><a href="#privacy">Privacy</a><a href="#guide">Field guide</a><a href="./llms.txt">llms.txt ↗</a></nav>
+    </header>
+    <main>
+      <section class="hero" aria-label="Recorded CLI demo">
+        <div>
+          <div class="label">BNB Smart Chain &nbsp; / &nbsp; SDK 2.0.1</div>
+          <h1>Build your first AnomaPay payment on BSC, <em>without risking real funds.</em></h1>
+          <p>Check your SDK setup and build a synthetic USDC transfer. The CLI stops before submission.</p>
+          <div class="controls"><button id="play">▶ Play demo</button><span id="clock">00:00 / 00:30</span></div>
+        </div>
+        <div class="console">
+          <div class="bar"><span aria-hidden="true">● ● ●</span> anomapay-doctor <small>RECORDING</small></div>
+          <div class="steps"><button>01 Before</button><button>02 Doctor</button><button>03 Dry-run</button></div>
+          <div class="screen">
+            <code id="command"></code>
+            <div id="output"></div>
+            <label hidden id="option"><input id="fee" type="checkbox" checked /> Include zero-value fee receiver</label>
+          </div>
+          <div id="summary" aria-live="polite"></div>
+          <progress aria-label="Playback" max="30" value="0"></progress>
+        </div>
+      </section>
+      <section id="privacy">
+        <div class="label">01 / Privacy</div>
+        <h2>What leaves your device</h2>
+        <p>
+          This page only replays a capture. Running <code>doctor</code> locally sends a disposable discovery secret to
+          the live indexer by default. Use <code>--offline</code> to keep all checks local.
+        </p>
+        <details>
+          <summary>Network requests and key handling by mode</summary>
+          <div id="notices"></div>
+        </details>
+      </section>
+      <section>
+        <div class="label">02 / Evidence</div>
+        <h2>What we verified</h2>
+        <table>
+          <caption>
+            R2 measurements · 27 December 2026
+          </caption>
+          <tbody>
+            <tr>
+              <th>Setup</th>
+              <td id="timing"></td>
+            </tr>
+            <tr>
+              <th>Indexer</th>
+              <td id="indexer"></td>
+            </tr>
+            <tr>
+              <th>BSC payloads</th>
+              <td id="sizes"></td>
+            </tr>
+            <tr>
+              <th>Fee estimates</th>
+              <td id="estimates"></td>
+            </tr>
+            <tr>
+              <th>Unverified</th>
+              <td>
+                No successful quote or payment. The error cause, external adoption and total onboarding time remain
+                unknown.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="guide">
+        <div class="label">03 / Field guide</div>
+        <h2>Run locally</h2>
+        <p>From the project directory with Bun and Node.js 22 or later, start offline.</p>
+        <pre>
+bun install --ignore-scripts
+bun run doctor --offline
+bun run dry-run transfer 1 --offline
+bun run explain 451</pre>
+        <p>
+          The April 2 documentation referenced 37 names. SDK 2.0.1 lacks 18 of them and all five documented subpaths.
+          Doctor checks the installed package and validates a 184-character Pay Address by decoding and re-encoding four
+          fields.
+        </p>
+        <p>
+          On BSC (56), mint uses a placeholder Permit2 signature. Transfer consumes a synthetic 5 USDC resource and
+          creates 1 USDC for the recipient, a zero-value fee placeholder and 4 USDC in change. A configured percentage
+          fee of zero does not guarantee a free transfer.
+        </p>
+        <div id="topics"></div>
+        <p class="links">
+          <a href="https://github.com/anoma/anoma-app-sdk">Anoma SDK</a>
+          <a href="https://github.com/anoma/anoma-app-sdk/issues/88">Issue #88</a>
+          <a href="https://github.com/anoma/anoma-app-sdk/issues/89">Issue #89</a>
+          <a href="https://github.com/anoma/anoma-app-sdk/pull/90">PR #90</a>
+          <a href="./llms.txt">llms.txt</a>
+        </p>
+      </section>
+    </main>
+    <footer>
+      mg_nomad / Independent · MIT
+      <span
+        ><a href="https://github.com/mg-mg-mg/anomapay-devkit">GitHub repository</a> ·
+        <a href="https://mg-mg-mg.github.io/anomapay-devkit/">Live demo</a></span
+      >
+    </footer>
+  </body>
+</html>

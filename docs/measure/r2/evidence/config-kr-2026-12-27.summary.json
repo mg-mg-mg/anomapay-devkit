@@ -1,0 +1,91 @@
+{
+  "measuredAtKst": "2026-12-27T12:40:00+09:00",
+  "via": "browser (exit KR) — GET https://pay.v2.prod.heliax.app/configuration/all → HTTP 200",
+  "sandboxUS": "same URL from a US-region sandbox (AWS Oregon) → HTTP 451 {\"message\":\"service not available in your region\"}",
+  "bodyBytes": 18939,
+  "chainCount": 5,
+  "allEnabled": true,
+  "allTestnetFalse": true,
+  "allPercentageFeeZero": true,
+  "maxResources": 50,
+  "transferLogicVerifyingKey": "bcab4a348e091a47923a602d09d79077ff8a31f227355c9acdf628b6900db9f3",
+  "chains": [
+    {
+      "chain": "ethereum",
+      "chainId": 1,
+      "enabled": true,
+      "testnet": false,
+      "percentageFee": 0,
+      "tokens": 20,
+      "usdc": {
+        "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "decimals": 6
+      },
+      "forwarderAddress": "0xe1bde27c185744139c7cb11c7779f6492d88f121",
+      "protocolAdapterAddress": "0xA0E02D8F2da05A53Dc563F142BEF3BD4A4Cb27A3"
+    },
+    {
+      "chain": "base",
+      "chainId": 8453,
+      "enabled": true,
+      "testnet": false,
+      "percentageFee": 0,
+      "tokens": 20,
+      "usdc": {
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "decimals": 6
+      },
+      "forwarderAddress": "0xbb8271de03007c0d117c9380d9705a2f087b1fe2",
+      "protocolAdapterAddress": "0xA9aA67D47688DAD3617F769f35565e1d57460Dd7"
+    },
+    {
+      "chain": "arbitrum",
+      "chainId": 42161,
+      "enabled": true,
+      "testnet": false,
+      "percentageFee": 0,
+      "tokens": 4,
+      "usdc": {
+        "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+        "decimals": 6
+      },
+      "forwarderAddress": "0xbb8271de03007c0d117c9380d9705a2f087b1fe2",
+      "protocolAdapterAddress": "0xA9aA67D47688DAD3617F769f35565e1d57460Dd7"
+    },
+    {
+      "chain": "bsc",
+      "chainId": 56,
+      "enabled": true,
+      "testnet": false,
+      "percentageFee": 0,
+      "tokens": 35,
+      "usdc": {
+        "address": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+        "decimals": 18
+      },
+      "forwarderAddress": "0x4902fdf89caa9f5957892367fe6ef2fa65daa607",
+      "protocolAdapterAddress": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+      "genericCallForwarderAddress": "0xd6809e7fee86a353986ddda268d081559b722bcc"
+    },
+    {
+      "chain": "monad",
+      "chainId": 143,
+      "enabled": true,
+      "testnet": false,
+      "percentageFee": 0,
+      "tokens": 4,
+      "usdc": {
+        "address": "0x754704bc059f8c67012fed69bc8a327a5aafb603",
+        "decimals": 6
+      },
+      "forwarderAddress": "0x76602954699ace9575c6db3c4acbcfed9c693b0c",
+      "protocolAdapterAddress": "0x44a11599673B44E9731Bb1b07265105d8b06b5fd"
+    }
+  ],
+  "totalTokens": 83,
+  "notes": [
+    "All five chains have testnet:false — no testnet (matches the PR #90 README)",
+    "BSC USDC decimals=18 (Base/Ethereum/Arbitrum/Monad USDC=6)",
+    "percentageFee=0 on all chains. The response has no baseFee/resourceFee fields (present in the 2.0.1 SupportedChainConfig type)"
+  ]
+}

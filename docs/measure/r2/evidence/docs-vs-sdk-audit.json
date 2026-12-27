@@ -1,0 +1,47 @@
+{
+ "rootExportCount": 102,
+ "primitivesExportCount": 13,
+ "present": [
+  "NullifierKey",
+  "ParametersDraftResolver",
+  "PayloadBuilder",
+  "Resource",
+  "TransferBuilder",
+  "createUserKeyring",
+  "createUserKeyringFromPasskey",
+  "decodePayAddress",
+  "encodePayAddress",
+  "extractUserPublicKeys",
+  "formatTokenAmount",
+  "getPayAddressFromKeyring",
+  "isValidPayAddress",
+  "pickNonEphemeralResources",
+  "selectTransferResources",
+  "toHex"
+ ],
+ "typeOnlyOrTypeLike": [
+  "AppResource",
+  "TokenRegistry",
+  "UserKeyring"
+ ],
+ "missing": [
+  "EnvioClient",
+  "FeedbackClient",
+  "IndexerClient",
+  "ResponseError",
+  "SupportedChain",
+  "TRANSFER_LOGIC_VERIFYING_KEY",
+  "TransferBackendClient",
+  "allSupportedChains",
+  "buildAppResources",
+  "buildTransactionLookup",
+  "deserializeUserKeyring",
+  "getFirstErrorMessage",
+  "getPermit2Data",
+  "initWasm",
+  "parseIndexerResourceResponse",
+  "serializeUserKeyring",
+  "signPermit",
+  "toDeadline"
+ ]
+}

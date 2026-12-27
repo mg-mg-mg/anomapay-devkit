@@ -1,0 +1,55 @@
+{
+ "feeToken": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+ "transaction": {
+  "resources": [
+   {
+    "consumed": {
+     "resource": {
+      "is_ephemeral": true,
+      "quantity": "1000000000000000000",
+      "logic_ref": "vKtKNI4JGkeSOmAtCdeQd/+KMfInNVyazfYotpANufM=",
+      "label_ref": "WuXT2WvZby9YoADjzSLR3U3vDRY7Fi6yPksdvMogHTY=",
+      "value_ref": "AAAAAAAAAAAAAAAAAAAAAAAA3q0AAAAAAAAAAAAAAAA=",
+      "nonce": "80J9jtL+085NJcVm4oGudVf2+8H2mh761YKdMU5YGmk=",
+      "rand_seed": "DkYNJCT3YnPYO2ADJBVUY3rp6HhkLMezgSqyRSIdDh0=",
+      "nk_commitment": "voKgvW/EQFCy6p4Pnsf3GHKKU+cqkHLZutIuxVZMuf4="
+     },
+     "nullifierKey": "U7TVx6uqVMxOfwerUONMT8nTOUQPCs6AmArXXqilFyQ=",
+     "witnessData": {
+      "TokenTransferEphemeralWrap": {
+       "permit2Data": {
+        "deadline": "1798344750",
+        "nonce": "1798342950335",
+        "signature": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+       },
+       "senderWalletAddress": "0x000000000000000000000000000000000000dEaD",
+       "tokenContractAddress": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d"
+      }
+     }
+    }
+   },
+   {
+    "created": {
+     "resource": {
+      "is_ephemeral": false,
+      "quantity": "1000000000000000000",
+      "logic_ref": "vKtKNI4JGkeSOmAtCdeQd/+KMfInNVyazfYotpANufM=",
+      "label_ref": "WuXT2WvZby9YoADjzSLR3U3vDRY7Fi6yPksdvMogHTY=",
+      "value_ref": "YGmY+chIr0XYUet8YdK7Tw5Hfe38L2sY31CVqnYKJpk=",
+      "nonce": "EINcRGnlRkcdjUYNezBw8e+9HvFZDDPDA43MAPfmYoU=",
+      "rand_seed": "74GHAtV4uwb204pGKalHFlfXwKQhkTROs+XMGAf+U7c=",
+      "nk_commitment": "voKgvW/EQFCy6p4Pnsf3GHKKU+cqkHLZutIuxVZMuf4="
+     },
+     "witnessData": {
+      "TokenTransferPersistent": {
+       "receiverDiscoveryPublicKey": "IjAyQjQ4QjBFNzIyNDYyQTlCMTc1NTRFQ0VGRDk0QjIyMzNGMTFBNkNGQzQyQTU5NzY0QzcwMDVEQ0Q4RTUxRUM0RSI=",
+       "receiverEncryptionPublicKey": "IjAzNzI3OTE1NUM2NUQ5RjQyQTQ5RkVCNjMzRThGQ0FFMjhCN0REMzdGMjQ5MDhBMzk2QUYzMEFDQTc3QjIwOTQ2NyI=",
+       "receiverAuthorizationVerifyingKey": "IjAyMDg1NEEyNDQyMURDQTJEMjQxQUI2MTI5MENGNzhFOUNBNjdGOEEwQkZERDBGNDAwNUZDNEQzRUM3RDEwMUI3NyI=",
+       "tokenContractAddress": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

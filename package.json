@@ -1,0 +1,47 @@
+{
+  "name": "anomapay-devkit",
+  "version": "0.1.0",
+  "homepage": "https://mg-mg-mg.github.io/anomapay-devkit/",
+  "license": "MIT",
+  "author": "mg_nomad",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mg-mg-mg/anomapay-devkit.git"
+  },
+  "bin": {
+    "anomapay-doctor": "lib/cli.js"
+  },
+  "files": [
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/cli.ts --target=node --format=esm --packages=external --outdir=lib >&2 && chmod +x lib/cli.js",
+    "doctor": "bun run build && node lib/cli.js doctor",
+    "dry-run": "bun run build && node lib/cli.js dry-run",
+    "explain": "bun run build && node lib/cli.js explain",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --type-aware src scripts test site",
+    "fmt": "oxfmt --write",
+    "fmt:check": "oxfmt --check",
+    "capture-demo": "bun run build && bun scripts/capture-demo.ts",
+    "build:web": "bun run capture-demo && bun scripts/build-web.ts"
+  },
+  "dependencies": {
+    "@anomaorg/anoma-app-sdk": "2.0.1",
+    "viem": "2.53.1"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

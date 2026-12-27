@@ -1,0 +1,39 @@
+# AnomaPay DevKit
+
+Diagnose AnomaPay SDK setup and build synthetic BSC (56) USDC payloads locally.
+Use Node.js >=22, Bun, DevKit 0.1.0 and @anomaorg/anoma-app-sdk 2.0.1.
+
+## Start offline from the source tree
+
+    bun install --frozen-lockfile --ignore-scripts
+    bun run build
+    node lib/cli.js doctor --offline --json
+    node lib/cli.js dry-run mint 1 --offline
+    node lib/cli.js dry-run transfer 1 --owned 5 --offline
+    node lib/cli.js explain 451
+
+Default doctor and demo capture send a disposable discovery secret to the indexer.
+Use doctor --no-register for keyless network checks or --offline for zero requests.
+Never supply a wallet key. Keep --out files private. Transfer signs synthetic data locally.
+
+## Automation
+
+--json emits one schemaVersion 1 report on stdout. Read checks, source, snapshotDate,
+securityNotice, warnings, result.bytes and exitCode. Amounts are strings in base units.
+--md writes a new report. Exit 0 means required checks passed, 1 failure,
+2 invalid usage (no report), 3 degraded network or snapshot fallback.
+
+## Field guide
+
+- [Missing exports](./index.html#drift)
+- [Node WASM](./index.html#wasm)
+- [DNS](./index.html#NXDOMAIN)
+- [Unregistered key](./index.html#401)
+- [Rate limit](./index.html#429)
+- [Regional block](./index.html#451)
+- [Transfer estimate](./index.html#400)
+- [Mint estimate](./index.html#422)
+- [BSC decimals and fees](./index.html#bsc)
+
+Never submit a generated payload. No testnet in the snapshot. No successful fee
+quote or payment verified. A zero fee receiver is a placeholder.
